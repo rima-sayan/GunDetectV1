@@ -3,6 +3,12 @@ Tensorflow weapon detection model, v1. Trained 200000 steps on Power9 hardware w
 
 This was trained on a hand-tagged dataset of 2,000 images with 7 types of weapons: AR-Type rifle, Ak-type rifle, shotgun, hunting rifle, mp5, pistol, holstered pistol
 
+## Base model
+
+Transfer learning base: Faster R-CNN with an Inception v2 feature extractor (`faster_rcnn_inception_v2`), fine-tuned from the COCO-pretrained checkpoint `faster_rcnn_inception_v2_coco_2018_01_28` (see `model.faster_rcnn.feature_extractor.type` and `train_config.fine_tune_checkpoint` in `guns_model_v1/pipeline.config`).
+
+The training/eval datasets are referenced in the same pipeline config as local TFRecord files (`train.record`, `test.record`) and are not included in or hosted by this repository.
+
 The recognition between pistol and holstered pistol is spotty, so if the functionality is not required, I'd recommend simply editing your labelmap to detect them both as the same.
 MP5 for now will only detect MP5-style submachineguns, but will likely expand to include all submachine guns in a future update
 
